@@ -52,7 +52,7 @@ function updateMap(lat, lng) {
             attribution: "&copy; OpenStreetMap contributors"
         }).addTo(map);
 
-        marker = L.marker([lat, lng]).addTo(map);
+        marker = L.marker([lat, lng], { icon: customIcon }).addTo(map); // <--- Custom map icon
     } else {
         map.setView([lat, lng], 13);
         marker.setLatLng([lat, lng]);
@@ -82,3 +82,10 @@ function buildSearchUrl(query) {
     // Return the full API URL with API key, chosen parameter name, and encoded query
     return `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}&${paramName}=${encodeURIComponent(query)}`;
 }
+
+// Custom Map Marker
+const customIcon = L.icon ({
+    iconUrl: "./images/icon-location.svg",
+    iconSize: [46, 56], // Width and height of the icon in pixels
+    iconAnchor: [23, 56] // Bottom-center point of the pin that sits on the exact coordinates
+})
