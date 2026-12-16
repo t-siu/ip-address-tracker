@@ -27,36 +27,50 @@
 
 </head>
 
-<body>
+<body class="bg-gray-100 text-gray-900">
 
-  <h1>IP Address Tracker</h1>
-  <form id="search-form">
-    <input id="ip-input" type="text" placeholder=" Search for any IP address or domain"
-      aria-label=" Search for any IP address or domain">
-      <button type="submit">Search</button>
-  </form>
+  <!-- Header & Search -->
+  <header class="bg-slate-800 p-6 text-center text-white">
+    <h1 class="mb-4 text-2xl font-bold">IP Address Tracker</h1>
 
-  <div>
-    <p>IP Address</p>
-    <p id="ip-output">-</p>
-  </div>
+    <!-- Search bar -->
+    <form id="search-form" class="mx-auto flex max-w-md overflow-hidden round-lg bg-white">
 
-  <div>
-    <p>Location</p>
-    <p id="location-output">-</p>
-  </div>
+      <input id="ip-input" type="text" placeholder=" Search for any IP address or domain"
+        aria-label=" Search for any IP address or domain" class="w-full p-3 text-gray-900">
 
-  <div>
-    <p>Timezone</p>
-    <p id="timezone-output">UTC</p> <!-- add offset value dynamically using the API -->
-  </div>
+      <button type="submit" class="bg-black px-4 py-3 font-bold text-white">Search</button>
+    </form>
+  </header>
 
-  <div>
-    <p>ISP</p>
-    <p id="isp-output">-</p>
-  </div>
+  <section>
+    <!-- Ip Details -->
+    <div>
+      <p>IP Address</p>
+      <p id="ip-output">-</p>
+    </div>
 
-<div id="map"></div>
+    <!-- Location Details -->
+    <div>
+      <p>Location</p>
+      <p id="location-output">-</p>
+    </div>
+
+    <!-- Timezone Details -->
+    <div>
+      <p>Timezone</p>
+      <p id="timezone-output">UTC</p> <!-- add offset value dynamically using the API -->
+    </div>
+
+    <!-- ISP Details -->
+    <div>
+      <p>ISP</p>
+      <p id="isp-output">-</p>
+    </div>
+  </section>>
+ 
+<!-- Map Details -->
+  <div id="map"></div>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
