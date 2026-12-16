@@ -34,7 +34,7 @@
     <h1 class="mb-4 text-2xl font-bold">IP Address Tracker</h1>
 
     <!-- Search bar -->
-    <form id="search-form" class="mx-auto flex max-w-md overflow-hidden round-lg bg-white">
+    <form id="search-form" class="mx-auto flex max-w-md overflow-hidden rounded-lg bg-white">
 
       <input id="ip-input" type="text" placeholder=" Search for any IP address or domain"
         aria-label=" Search for any IP address or domain" class="w-full p-3 text-gray-900">
@@ -43,34 +43,34 @@
     </form>
   </header>
 
-  <section>
+  <section class="mx-auto my-6 grid max-w-4xl grid-cols-1 gap-4 rounded-lg bg-white p-6 text-center shadow md:grid-cols-4 md:text-left">
     <!-- Ip Details -->
     <div>
-      <p>IP Address</p>
-      <p id="ip-output">-</p>
+      <p class="text-xs font-bold text-gray-400 uppercase">IP Address</p>
+      <p id="ip-output" class="text-lg font-bold">-</p>
     </div>
 
     <!-- Location Details -->
     <div>
-      <p>Location</p>
-      <p id="location-output">-</p>
+      <p class="text-xs font-bold text-gray-400 uppercase">Location</p>
+      <p id="location-output" class=" text-lg font-bold">-</p>
     </div>
 
     <!-- Timezone Details -->
     <div>
-      <p>Timezone</p>
-      <p id="timezone-output">UTC</p> <!-- add offset value dynamically using the API -->
+      <p class="text-xs font-bold text-gray-400 uppercase">Timezone</p>
+      <p id="timezone-output" class=" text-lg font-bold">UTC</p> <!-- add offset value dynamically using the API -->
     </div>
 
     <!-- ISP Details -->
     <div>
-      <p>ISP</p>
-      <p id="isp-output">-</p>
+      <p class="text-xs font-bold text-gray-400 uppercase">ISP</p>
+      <p id="isp-output" class=" text-lg font-bold">-</p>
     </div>
-  </section>>
+  </section>
  
 <!-- Map Details -->
-  <div id="map"></div>
+  <div id="map" class="h-96 w-full"></div>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
