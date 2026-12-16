@@ -63,6 +63,16 @@ searchForm.addEventListener("submit", (event) => {
     const query = ipInput.value.trim(); // Reads what the user typed and removes accidental leading or trailing spaces
     if (!query) return; // Exits early if the input box is empty so you do not send a blank search
 
-    const searchUrl = `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}&ipAddress=${encodeURIComponent(query)}`; //encodeURIComponent(query) <---- Safely formats characters in the search value for a URL query string
-    fetchIpData(searchUrl);
+    fetchIpData(buildSearchUrl(query));
 })
+
+// IP or Domain Lookup
+// Choose "ipAddress" for numbers/dots or "domain" for domain names
+function buildSearchUrl(query) {
+    const withoutDots = query.replaceAll(".", ""); //Removes all dots on "ipAddress" and "domain"
+    const looksLikeIp = withoutDots.length > 0 && !Number.isNaN(Number(withoutDots)); // <---- Check that there is one character left and that it converts to a real number
+    const paramName = looksLikeIp ? "ipAddress" : "domain"; // <--- Check "ipAddress" for IP-like inputs or "domain" for everything else
+
+    // Return the full API URL with API key, chosen parameter name, and encoded query
+    return `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}&${paramName}=${encodeURIComponent(query)}`;
+}
