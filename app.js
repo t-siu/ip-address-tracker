@@ -16,9 +16,15 @@ async function fetchIpData(url) {
         const response = await fetch(url);
         const data = await response.json();
 
+        // Stops early if the API response has no location object
+        if (!data.location) {
+            console.warn("No location data found in response:", data);
+            return;
+        }
+
         // Update text fields with fallback values if a field is missing
         ipOutput.textContent = data.ip || "-";
-        locationOutput.textContent = `${data.location.city}, ${data.location.region}`;
+        locationOutput.textContent = `${data.location.city || "-"}, ${data.location.region || "-"}`;
         timezoneOutput.textContent = `UTC ${data.location.timezone}`;
         ispOutput.textContent = data.isp || "-";
 
