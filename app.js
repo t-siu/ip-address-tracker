@@ -36,7 +36,7 @@ async function fetchIpData(url) {
 }
 
 // Initial Fetch
-// fetchIpData(initialUrl);
+fetchIpData(initialUrl);
 
 // Leaflet Map Setup
 let map;
