@@ -1,5 +1,5 @@
 // API Configuration
-const apiKey = "at_YkkmjAq3S0h8nXDJTf7SzdAKlRHht";
+const apiKey = "at_I17kas8BVNQzydSNvKo2bIxVGDqXK";
 const initialUrl = `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}`;
 
 // DOM Output References
@@ -36,7 +36,7 @@ async function fetchIpData(url) {
 }
 
 // Initial Fetch
-fetchIpData(initialUrl);
+// fetchIpData(initialUrl);
 
 // Leaflet Map Setup
 let map;

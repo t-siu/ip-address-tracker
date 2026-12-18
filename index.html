@@ -27,23 +27,27 @@
 
 </head>
 
-<body class="bg-gray-100 text-gray-900">
+<body class="flex min-h-screen flex-col bg-gray-100 text-gray-900">
 
   <!-- Header & Search -->
-  <header class="bg-slate-800 p-6 text-center text-white">
+  <header
+    class="bg-slate-800 bg-[url('./images/pattern-bg-mobile.png')] md:bg-[url('./images/pattern-bg-desktop.png')] bg-cover bg-center px-6 pt-6 pb-24 text-center text-white md:pb-28">
     <h1 class="mb-4 text-2xl font-bold">IP Address Tracker</h1>
 
     <!-- Search bar -->
-    <form id="search-form" class="mx-auto flex max-w-md overflow-hidden rounded-lg bg-white">
+    <form id="search-form" class="mx-auto flex max-w-md overflow-hidden rounded-lg bg-white shadow">
 
-      <input id="ip-input" type="text" placeholder=" Search for any IP address or domain"
-        aria-label=" Search for any IP address or domain" class="w-full p-3 text-gray-900">
+      <input id="ip-input" type="text" placeholder="Search for any IP address or domain"
+        aria-label="Search for any IP address or domain" class="w-full p-3 text-gray-900 focus:outline-none">
 
-      <button type="submit" class="bg-black px-4 py-3 font-bold text-white">Search</button>
+      <button type="submit" aria-label="Search" class="cursor-pointer bg-black px-5 py-3 hover:bg-gray-800">
+        <img src="./images/icon-arrow.svg" alt="">
+      </button>
     </form>
   </header>
 
-  <section class="mx-auto my-6 grid max-w-4xl grid-cols-1 gap-4 rounded-lg bg-white p-6 text-center shadow md:grid-cols-4 md:text-left">
+  <section
+    class="relative z-20 mx-auto -mt-14 grid w-[90%] max-w-4xl grid-cols-1 gap-4 rounded-lg bg-white p-6 text-center shadow md:-mt-16 md:grid-cols-4 md:text-left">
     <!-- Ip Details -->
     <div>
       <p class="text-xs font-bold text-gray-400 uppercase">IP Address</p>
@@ -68,9 +72,9 @@
       <p id="isp-output" class=" text-lg font-bold">-</p>
     </div>
   </section>
- 
-<!-- Map Details -->
-  <div id="map" class="h-96 w-full"></div>
+
+  <!-- Map Details -->
+  <div id="map" class="relative z-10 -mt-12 h-96 w-full md:-mt-14"></div>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.

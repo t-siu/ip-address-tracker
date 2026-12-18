@@ -1,0 +1,5 @@
+#map {
+    height:500px;
+    z-index: 1; /* Controls layer stacking order so UI cards sit above the map */
+}
+
